@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Галерея робіт | Copper & Blade — Барбершоп у Дніпрі</title>
+  <meta name="description" content="Портфоліо робіт барбершопу Copper & Blade. Стрижки, бороди, класичне гоління. Натхнення для вашого образу.">
+  <meta property="og:title" content="Галерея робіт | Copper & Blade">
+  <meta property="og:description" content="Реальні роботи наших майстрів. Стрижки, бороди, небезпечне гоління.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://copperblade.ua/haleya.html">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=1200&h=630&fit=crop">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚜</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="menu-close" onclick="toggleMenu()">✕</button>
+  <a href="index.html">Головна</a><a href="posluhy.html">Послуги</a><a href="majstry.html">Майстри</a>
+  <a href="haleya.html">Галерея</a><a href="pro-nas.html">Про нас</a><a href="kontakty.html">Контакти</a>
+  <a href="zapys.html" style="color:var(--accent)">Онлайн-запис</a>
+</div>
+
+<nav id="navbar">
+  <a href="index.html" class="logo"><div class="logo-mark">⚜</div>Copper & Blade</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Головна</a></li>
+    <li><a href="posluhy.html">Послуги</a></li>
+    <li><a href="majstry.html">Майстри</a></li>
+    <li><a href="haleya.html" class="active">Галерея</a></li>
+    <li><a href="pro-nas.html">Про нас</a></li>
+    <li><a href="kontakty.html">Контакти</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <a href="zapys.html" class="nav-cta">Записатися</a>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+
+<div style="padding-top:130px; max-width:1200px; margin:0 auto; padding-left:24px; padding-right:24px;">
+  <div class="section-header center">
+    <span class="label">Портфоліо</span>
+    <h2>Наші роботи</h2>
+  </div>
+  <div class="gallery-tabs">
+    <button class="gallery-tab active" onclick="filterGallery('all')">Всі</button>
+    <button class="gallery-tab" onclick="filterGallery('haircut')">Стрижки</button>
+    <button class="gallery-tab" onclick="filterGallery('beard')">Бороди</button>
+    <button class="gallery-tab" onclick="filterGallery('shave')">Гоління</button>
+  </div>
+  <div class="gallery-grid" id="galleryGrid">
+    <div class="gallery-item" data-cat="haircut"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&h=600&fit=crop" alt="Стрижка fade"></div>
+    <div class="gallery-item" data-cat="beard"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&h=600&fit=crop" alt="Борода та стрижка"></div>
+    <div class="gallery-item" data-cat="shave"><img src="https://images.unsplash.com/photo-1493256338651-d82f7acb2b38?w=600&h=600&fit=crop" alt="Гоління бритвою"></div>
+    <div class="gallery-item" data-cat="haircut"><img src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?w=600&h=600&fit=crop" alt="Класична стрижка"></div>
+    <div class="gallery-item" data-cat="beard"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&h=600&fit=crop" alt="Догляд за бородою"></div>
+    <div class="gallery-item" data-cat="shave"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&h=600&fit=crop" alt="Процедура гоління"></div>
+    <div class="gallery-item" data-cat="haircut"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&h=600&fit=crop" alt="Сучасна стрижка"></div>
+    <div class="gallery-item" data-cat="beard"><img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&h=600&fit=crop" alt="Форма бороди"></div>
+  </div>
+</div>
+
+<footer style="margin-top:80px;">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand"><div class="logo-mark" style="width:32px;height:32px;font-size:16px;">⚜</div>Copper & Blade</div>
+      <p class="footer-desc">Чоловічий клуб, де створюють стиль.</p>
+      <div class="footer-social"><a href="#">📷</a><a href="#">💬</a><a href="#">🎵</a></div>
+    </div>
+    <div class="footer-col"><h5>Навігація</h5><a href="index.html">Головна</a><a href="posluhy.html">Послуги</a><a href="majstry.html">Майстри</a><a href="haleya.html">Галерея</a></div>
+    <div class="footer-col"><h5>Інформація</h5><a href="pro-nas.html">Про нас</a><a href="kontakty.html">Контакти</a><a href="zapys.html">Онлайн-запис</a></div>
+    <div class="footer-col"><h5>Послуги</h5><a href="posluhy.html">Чоловіча стрижка</a><a href="posluhy.html">Небезпечне гоління</a><a href="posluhy.html">Догляд за бородою</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Copper & Blade. Усі права захищені.</p></div>
+</footer>
+
+<script>
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40)});
+function filterGallery(cat){
+  document.querySelectorAll('.gallery-tab').forEach(t=>t.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.gallery-item').forEach(item=>{
+    item.classList.toggle('hidden', cat!=='all' && item.dataset.cat!==cat);
+  });
+}
+</script>
+</body>
+</html>

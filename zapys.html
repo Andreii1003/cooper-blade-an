@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Онлайн-запис | Copper & Blade — Барбершоп у Дніпрі</title>
+  <meta name="description" content="Запишіться до барбера онлайн. Оберіть послугу, майстра та зручний час. Copper & Blade, м. Дніпро.">
+  <meta property="og:title" content="Онлайн-запис | Copper & Blade">
+  <meta property="og:description" content="Швидкий запис до барбера у Дніпрі. Стрижки, гоління, догляд за бородою.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://copperblade.ua/zapys.html">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=1200&h=630&fit=crop">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚜</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="menu-close" onclick="toggleMenu()">✕</button>
+  <a href="index.html">Головна</a><a href="posluhy.html">Послуги</a><a href="majstry.html">Майстри</a>
+  <a href="haleya.html">Галерея</a><a href="pro-nas.html">Про нас</a><a href="kontakty.html">Контакти</a>
+  <a href="zapys.html" style="color:var(--accent)">Онлайн-запис</a>
+</div>
+
+<nav id="navbar">
+  <a href="index.html" class="logo"><div class="logo-mark">⚜</div>Copper & Blade</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Головна</a></li>
+    <li><a href="posluhy.html">Послуги</a></li>
+    <li><a href="majstry.html">Майстри</a></li>
+    <li><a href="haleya.html">Галерея</a></li>
+    <li><a href="pro-nas.html">Про нас</a></li>
+    <li><a href="kontakty.html">Контакти</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <a href="zapys.html" class="nav-cta">Записатися</a>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+
+<div class="booking-wrap">
+  <div class="booking-card">
+    <div id="bookingFormContent">
+      <h2>Онлайн-запис</h2>
+      <p>Оберіть послугу, майстра та зручний час</p>
+      <div class="step-indicator">
+        <div class="step-dot active" id="dot1"></div>
+        <div class="step-dot" id="dot2"></div>
+        <div class="step-dot" id="dot3"></div>
+      </div>
+
+      <div class="step active" id="step1">
+        <div style="margin-bottom:20px; font-weight:700; font-size:13px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px;">Крок 1 — Оберіть послугу</div>
+        <div class="option-grid" id="serviceOptions"></div>
+        <div class="step-actions">
+          <button class="btn btn-primary" onclick="nextStep(2)" style="margin-left:auto;">Далі →</button>
+        </div>
+      </div>
+
+      <div class="step" id="step2">
+        <div style="margin-bottom:20px; font-weight:700; font-size:13px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px;">Крок 2 — Оберіть майстра</div>
+        <div class="option-grid" id="masterOptions"></div>
+        <div class="step-actions">
+          <button class="btn btn-ghost" onclick="prevStep(1)">← Назад</button>
+          <button class="btn btn-primary" onclick="nextStep(3)">Далі →</button>
+        </div>
+      </div>
+
+      <div class="step" id="step3">
+        <div style="margin-bottom:20px; font-weight:700; font-size:13px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px;">Крок 3 — Контакти та час</div>
+        <form id="finalForm" onsubmit="submitBooking(event)">
+          <div class="form-group" id="fgName">
+            <label>Ваше ім'я *</label>
+            <input type="text" id="fName" placeholder="Ім'я">
+            <div class="form-error">Введіть ім'я</div>
+          </div>
+          <div class="form-group" id="fgPhone">
+            <label>Телефон *</label>
+            <input type="tel" id="fPhone" placeholder="+380 (__) ___-__-__">
+            <div class="form-error">Введіть коректний номер</div>
+          </div>
+          <div class="form-group" id="fgDate">
+            <label>Дата та час *</label>
+            <input type="datetime-local" id="fDate">
+            <div class="form-error">Оберіть дату та час</div>
+          </div>
+          <div class="form-group">
+            <label>Коментар</label>
+            <textarea id="fComment" placeholder="Побажання до стрижки" rows="3"></textarea>
+          </div>
+          <div class="step-actions">
+            <button type="button" class="btn btn-ghost" onclick="prevStep(2)">← Назад</button>
+            <button type="submit" class="btn btn-primary">Підтвердити запис</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="success-box" id="bookingSuccess">
+      <div class="success-icon">✓</div>
+      <h3>Запис прийнято!</h3>
+      <p>Ми передзвонимо вам для підтвердження найближчим часом.</p>
+      <p style="margin-top:16px; font-size:12px; color:var(--text-muted);">
+        💡 <strong>Примітка для клієнта:</strong> Це демо-версія сайту. При запуску проєкту підключається відправка заявок у Telegram або на email
+      </p>
+    </div>
+  </div>
+</div>
+
+<footer style="margin-top:40px;">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand"><div class="logo-mark" style="width:32px;height:32px;font-size:16px;">⚜</div>Copper & Blade</div>
+      <p class="footer-desc">Чоловічий клуб, де створюють стиль.</p>
+      <div class="footer-social"><a href="#">📷</a><a href="#">💬</a><a href="#">🎵</a></div>
+    </div>
+    <div class="footer-col"><h5>Навігація</h5><a href="index.html">Головна</a><a href="posluhy.html">Послуги</a><a href="majstry.html">Майстри</a><a href="haleya.html">Галерея</a></div>
+    <div class="footer-col"><h5>Інформація</h5><a href="pro-nas.html">Про нас</a><a href="kontakty.html">Контакти</a><a href="zapys.html">Онлайн-запис</a></div>
+    <div class="footer-col"><h5>Послуги</h5><a href="posluhy.html">Чоловіча стрижка</a><a href="posluhy.html">Небезпечне гоління</a><a href="posluhy.html">Догляд за бородою</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Copper & Blade. Усі права захищені.</p></div>
+</footer>
+
+<script>
+const servicesData = [
+  {id:'s1',name:'Чоловіча стрижка',time:'60 хв',price:'600 ₴'},
+  {id:'s2',name:'Стрижка машинкою',time:'30 хв',price:'350 ₴'},
+  {id:'s3',name:'Стрижка бороди',time:'30 хв',price:'400 ₴'},
+  {id:'s4',name:'Небезпечне гоління',time:'45 хв',price:'550 ₴'},
+  {id:'s5',name:'Королівське гоління',time:'60 хв',price:'750 ₴'},
+  {id:'s6',name:'Камуфляж сивини',time:'40 хв',price:'500 ₴'},
+  {id:'s7',name:'Укладка волосся',time:'20 хв',price:'250 ₴'},
+  {id:'s8',name:'Комплекс «Джентльмен»',time:'90 хв',price:'900 ₴'},
+  {id:'s9',name:'Комплекс «VIP»',time:'120 хв',price:'1400 ₴'},
+  {id:'s10',name:'Дитяча стрижка',time:'45 хв',price:'450 ₴'},
+];
+const mastersData = [
+  {name:'Сергій',role:'Топ-барбер',exp:'8 років'},
+  {name:'Дмитро',role:'Барбер',exp:'5 років'},
+  {name:'Андрій',role:'Барбер',exp:'6 років'},
+  {name:'Микита',role:'Старший барбер',exp:'4 роки'},
+];
+let bookingState = {service:null,master:null};
+
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40)});
+
+function renderServiceOptions(){
+  document.getElementById('serviceOptions').innerHTML = servicesData.map(s=>`
+    <div class="option" onclick="selectService('${s.name}',this)">
+      <div><div class="option-title">${s.name}</div><div class="option-sub">${s.time}</div></div>
+      <div class="option-price">${s.price}</div>
+    </div>`).join('');
+}
+function renderMasterOptions(){
+  document.getElementById('masterOptions').innerHTML = mastersData.map((m,i)=>`
+    <div class="option" onclick="selectMaster('${m.name}',this)">
+      <div><div class="option-title">${m.name}</div><div class="option-sub">${m.role} · ${m.exp}</div></div>
+    </div>`).join('');
+}
+function selectService(name,el){bookingState.service=name; document.querySelectorAll('#serviceOptions .option').forEach(o=>o.classList.remove('selected')); el.classList.add('selected');}
+function selectMaster(name,el){bookingState.master=name; document.querySelectorAll('#masterOptions .option').forEach(o=>o.classList.remove('selected')); el.classList.add('selected');}
+
+function nextStep(n){
+  if(n===2 && !bookingState.service){alert('Оберіть послугу'); return;}
+  if(n===3 && !bookingState.master){alert('Оберіть майстра'); return;}
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('step'+n).classList.add('active');
+  document.querySelectorAll('.step-dot').forEach((d,i)=>d.classList.toggle('active', i<n));
+}
+function prevStep(n){
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('step'+n).classList.add('active');
+  document.querySelectorAll('.step-dot').forEach((d,i)=>d.classList.toggle('active', i<n));
+}
+
+const phoneInp = document.getElementById('fPhone');
+phoneInp.addEventListener('input',function(e){
+  let v=e.target.value.replace(/\D/g,'');
+  if(v.startsWith('380')) v=v.slice(3);
+  if(v.startsWith('0')) v=v.slice(1);
+  let f='+380';
+  if(v.length>0){f+=' ('+v.slice(0,2); if(v.length>=2)f+=')';}
+  if(v.length>2)f+=' '+v.slice(2,5);
+  if(v.length>5)f+='-'+v.slice(5,7);
+  if(v.length>7)f+='-'+v.slice(7,9);
+  e.target.value=f;
+});
+phoneInp.addEventListener('keydown',function(e){if(e.key==='Backspace'&&this.value.length<=4)e.preventDefault();});
+
+function submitBooking(e){
+  e.preventDefault();
+  document.querySelectorAll('.form-group').forEach(g=>g.classList.remove('error'));
+  const name=document.getElementById('fName').value.trim();
+  const phone=document.getElementById('fPhone').value.trim();
+  const date=document.getElementById('fDate').value;
+  let err=false;
+  if(!name){document.getElementById('fgName').classList.add('error'); err=true;}
+  if(phone.replace(/\D/g,'').length<12){document.getElementById('fgPhone').classList.add('error'); err=true;}
+  if(!date){document.getElementById('fgDate').classList.add('error'); err=true;}
+  if(err) return;
+
+  document.getElementById('bookingFormContent').style.display='none';
+  document.getElementById('bookingSuccess').style.display='block';
+
+  setTimeout(()=>{
+    document.getElementById('finalForm').reset();
+    bookingState={service:null,master:null};
+    document.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+    nextStep(1);
+    document.getElementById('bookingFormContent').style.display='block';
+    document.getElementById('bookingSuccess').style.display='none';
+  },4000);
+}
+
+renderServiceOptions();
+renderMasterOptions();
+</script>
+</body>
+</html>
