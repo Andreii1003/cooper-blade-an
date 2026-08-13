@@ -29,6 +29,14 @@
       min-width: 0;
     }
   </style>
+  <style>
+    #fDate {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+  </style>  
 </head>
 <body>
 
@@ -98,7 +106,7 @@
           </div>
           <div class="form-group" id="fgDate">
             <label>Дата та час *</label>
-            <input type="datetime-local" id="fDate">
+            <input type="datetime-local" id="fDate" style="width:100%;max-width:100%;min-width:0;box-sizing:border-box;">
             <div class="form-error">Оберіть дату та час</div>
           </div>
           <div class="form-group">
